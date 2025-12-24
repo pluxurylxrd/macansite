@@ -1,0 +1,71 @@
+{
+  "allowAnonymousTelemetry": false, // Не отправлять анонимную статистику
+  "models": [
+    {
+      "title": "⭐ Мой Ассистент",
+      "provider": "ollama", // Пишем ollama -- всё логично
+      "model": "qwen2.5-coder:0.5b" 
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "⭐ Мой Ассистент",
+    "provider": "ollama", // Пишем ollama -- всё логично
+    "model": "qwen2.5-coder:0.5b"
+  },
+  "contextProviders": [
+    {
+      "name": "diff",
+      "params": {}
+    },
+    {
+      "name": "open",
+      "params": {}
+    },
+    {
+      "name": "terminal",
+      "params": {}
+    },
+    {
+      "name": "problems",
+      "params": {}
+    },
+    {
+      "name": "codebase",
+      "params": {
+        "nRetrieve": 25,
+        "nFinal": 5,
+        "useReranking": false
+      }
+    },
+    {
+      "name": "code",
+      "params": {}
+    },
+    {
+      "name": "docs",
+      "params": {}
+    }
+  ],
+  "slashCommands": [
+    {
+      "name": "share",
+      "description": "Сохранить текущую сессию в Markdown"
+    },
+    {
+      "name": "cmd",
+      "description": "Сгенерировать shell команду"
+    },
+    {
+      "name": "commit",
+      "description": "Сгенерировать сообщение для коммита"
+    },
+    {
+      "name": "explain",
+      "description": "Объяснить текущий код"
+    },
+    {
+      "name": "fix",
+      "description": "Проверить и исправить текущий код"
+    }
+  ]
+}

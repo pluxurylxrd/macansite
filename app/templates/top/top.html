@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="margin-top: 3rem;">
+    <h1 style="text-align: center; margin-bottom: 3rem; font-size: 3rem; font-weight: bold;">Топ молящихся за Макана 🙏</h1>
+    
+    <div style="max-width: 800px; margin: 0 auto;">
+        <div class="card">
+            <div class="card-body">
+                {% if top_prayers %}
+                <ol style="list-style: none; padding: 0; margin: 0; counter-reset: top-counter;">
+                    {% for user in top_prayers %}
+                    <li style="counter-increment: top-counter; padding: 1.5rem 0; border-bottom: 1px solid #dee2e6; display: flex; justify-content: space-between; align-items: center; font-size: 1.25rem;">
+                        <span style="font-weight: 500;">
+                            <span style="display: inline-block; width: 2rem; text-align: right; margin-right: 1rem; color: #6c757d;">
+                                {{ loop.index }}.
+                            </span>
+                            {{ user.username }}
+                        </span>
+                        <span style="background: #0d6efd; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-size: 1rem; font-weight: 500;">
+                            {{ user.pray_count }} молитв
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ol>
+                {% else %}
+                <p style="text-align: center; color: #6c757d; font-size: 1.5rem; padding: 3rem 0;">
+                    Пока никто не молился...<br>Войдите и станьте первым! 🙏
+                </p>
+                {% endif %}
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    {% if session.user_id %}
+                    <a href="{{ url_for('pray.pray_page') }}" 
+                       style="background: #198754; color: white; border: none; padding: 1rem 2rem; font-size: 1.25rem; font-weight: bold; border-radius: 8px; text-decoration: none; display: inline-block;">
+                        Помолиться за макана
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('auth.login') }}" 
+                       style="background: transparent; color: #0d6efd; border: 1px solid #0d6efd; padding: 1rem 2rem; font-size: 1.125rem; border-radius: 8px; text-decoration: none; display: inline-block;">
+                        Войти и помолиться
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="margin-top: 3rem; text-align: center;">
+    <h1 style="font-size: 3rem; font-weight: bold; margin-bottom: 3rem;">ПОМОЛИТЬСЯ ЗА МАКАНА 🙏</h1>
+    
+    <div style="margin-bottom: 3rem;">
+        <img src="{{ url_for('static', filename='images/macan_pray.jpg') }}" 
+             style="max-width: 600px; width: 100%; border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);" 
+             alt="Макан">
+    </div>
+    
+    <div style="margin-bottom: 3rem;">
+        <button id="pray-btn" style="background: #198754; color: white; border: none; padding: 1rem 2rem; font-size: 1.5rem; font-weight: bold; border-radius: 8px; cursor: pointer; box-shadow: 0 5px 15px rgba(25,135,84,0.3);">
+            МОЛИТЬСЯ ЗА МАКАНА
+        </button>
+    </div>
+    
+    <div style="margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem;">
+            Ваши молитвы: <span id="pray-count" style="color: #0d6efd; font-weight: bold;">{{ user_count }}</span> 🙏
+        </h2>
+    </div>
+    
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 1rem; padding: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: inline-block;">
+        <p style="font-size: 1.25rem; margin: 0;">
+            Если хотите <strong>материально помолиться</strong>,<br>
+            закиньте деньжат сюда: <strong style="color: #0d6efd;">+7 (999) 123-45-67</strong>
+        </p>
+    </div>
+</div>
+{% endblock %}

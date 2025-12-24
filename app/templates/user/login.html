@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 500px; margin: 3rem auto;">
+    <div class="card">
+        <div class="card-body">
+            <h2 style="text-align: center; margin-bottom: 1.5rem; font-weight: bold;">Вход в аккаунт</h2>
+            
+            <form method="POST" action="{{ url_for('auth.login') }}">
+                <div style="margin-bottom: 1rem;">
+                    <label for="username" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Логин</label>
+                    <input type="text" 
+                           name="username" 
+                           id="username" 
+                           style="width: 100%; padding: 0.75rem; border: 1px solid #dee2e6; border-radius: 6px;" 
+                           placeholder="Введите ваш логин" 
+                           required 
+                           autofocus>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="password" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Пароль</label>
+                    <input type="password" 
+                           name="password" 
+                           id="password" 
+                           style="width: 100%; padding: 0.75rem; border: 1px solid #dee2e6; border-radius: 6px;" 
+                           placeholder="Введите пароль" 
+                           required>
+                </div>
+
+                <button type="submit" 
+                        style="width: 100%; background: #0d6efd; color: white; border: none; padding: 0.75rem; border-radius: 6px; cursor: pointer; font-size: 1.125rem; font-weight: 500;">
+                    Войти
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <p style="color: #6c757d; margin: 0;">
+                    Нет аккаунта? 
+                    <a href="{{ url_for('auth.register') }}" style="color: #0d6efd; text-decoration: none; font-weight: 500;">
+                        Зарегистрироваться
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        background: white;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: 1px solid #e9ecef;
+    }
+    
+    .card-body {
+        padding: 2rem;
+    }
+    
+    input {
+        font-family: inherit;
+        font-size: 1rem;
+        transition: all 0.2s;
+    }
+    
+    input:focus {
+        outline: none;
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    }
+    
+    button {
+        transition: all 0.2s;
+    }
+    
+    button:hover {
+        background: #0a58ca !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+    }
+    
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}

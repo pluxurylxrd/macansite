@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="margin-top: 1.5rem;">
+    <div class="card" style="max-width: 1000px; margin: 0 auto;">
+        <div class="card-body">
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                <div style="flex: 1 0 250px; text-align: center;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <img src="{{ url_for('static', filename='avatars/' + user.avatar) if user.avatar else url_for('static', filename='avatars/default_avatar.jpg') }}" 
+                             style="width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 1px solid #dee2e6;">
+                    </div>
+                    
+                    <h3 style="font-weight: bold; margin-bottom: 0.5rem;">{{ user.username }}</h3>
+                    
+                    {% if user.full_name %}
+                    <p style="font-size: 1.25rem; color: #6c757d; margin-bottom: 1rem;">{{ user.full_name }}</p>
+                    {% endif %}
+                                            
+                    <p style="color: #6c757d;">
+                        ★ {{ user.pray_count }} молитв
+                    </p>
+                </div>
+                
+                <div style="flex: 2 0 300px;">
+                    {% if user.bio %}
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4>О себе</h4>
+                        <p style="color: #212529; white-space: pre-line;">{{ user.bio }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                        
+                        {% if user.birth_date %}
+                        <div>
+                            <h5>Дата рождения</h5>
+                            <p>{{ user.birth_date }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        <div>
+                            <h5>Роль</h5>
+                            <p>
+                                {% if user.role == 'regular' %}
+                                    <span style="display: inline-block; background: #6c757d; color: white; padding: 0.25rem 0.5rem; font-weight: bold; border-radius: 4px; font-size: 0.875rem;">Обычный пользователь</span>
+                                {% elif user.role == 'editor' %}
+                                    <span style="display: inline-block; background: #0d6efd; color: white; padding: 0.25rem 0.5rem; font-weight: bold; border-radius: 4px; font-size: 0.875rem;">Редактор</span>
+                                {% elif user.role == 'moderator' %}
+                                    <span style="display: inline-block; background: #198754; color: white; padding: 0.25rem 0.5rem; font-weight: bold; border-radius: 4px; font-size: 0.875rem;">Модератор</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        
+                        <div style="grid-column: 1 / -1;">
+                            <h5>На сайте с</h5>
+                            <p>{{ user.profile_created[:10] if user.profile_created else 'Недавно' }}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem;">
+                        <a href="{{ url_for('user.profile_edit') }}" class="btn btn-primary"
+                            style="background: blueviolet; color: white; padding: 1rem 2rem; font-weight: bold; border-radius: 8px; text-decoration: none; display: inline-block;">
+                            Редактировать профиль
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if posts and session.role in ['editor', 'moderator'] %}
+    <div class="card" style="margin-top: 3rem;">
+        <div class="card-body">
+            <h4 style="margin-bottom: 1.5rem; font-size: 1.5rem">Мои посты ({{ posts|length }})</h4>
+            {% for post in posts %}
+            <div style="border-left: 4px solid #0d6efd; padding-left: 1rem; padding-top: 0.75rem; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+                <h6 style="margin: 0 0 0.25rem 0;">
+                    <a href="{{ url_for('post.view', post_id=post.id) }}" 
+                       style="color: #212529; text-decoration: none; font-size: 1rem">
+                        {{ post.title }}
+                    </a>
+                </h6>
+                <small style="color: #6c757d;">
+                    {{ post.created_at[:10] }}
+                </small>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
